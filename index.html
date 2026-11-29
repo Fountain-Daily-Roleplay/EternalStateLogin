@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="transparent"><title>Fountain Daily Roleplay | UCP Login</title>
+<meta name="theme-color" content="transparent"><title>Eternal State Roleplay | ESRP UCP Login</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ label{font-size:8px;letter-spacing:.16em}
 @media(max-width:420px){.reg-grid{grid-template-columns:1fr}.skin-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.reg-card{padding:16px}.reg-overlay{padding:7px}}
 
 
-/* ===== FDRP UI refresh: centered modern layout + prominent UCP code ===== */
+/* ===== ESRP UI refresh: centered modern layout + prominent UCP code ===== */
 .layout{
  width:min(92vw,760px)!important;max-height:94vh;overflow:auto;
  grid-template-columns:1fr!important;border-radius:25px!important;
@@ -402,7 +402,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.layout::-webkit-scrollbar,
 .ucp-trigger.is-locked:hover,.register-open.is-locked:hover{transform:none!important}
 
 
-/* FDRP account intelligence and transition overlays */
+/* ESRP account intelligence and transition overlays */
 .feature-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
 .feature-card{min-width:0;padding:10px 12px;border:1px solid #75cfff25;border-radius:11px;background:linear-gradient(120deg,#0b2943aa,#061727bb)}
 .feature-label{display:block;color:#80cfee;font-size:7px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
@@ -553,17 +553,932 @@ button, a, input, select, textarea { touch-action: manipulation; }
 })();
 </script>
 
+<style id="fdrp-wardrobe-theme">
+/* ============================================================
+   ETERNAL STATE ROLEPLAY — WARDROBE BLACK / RED / WHITE THEME
+   Visual system aligned with the supplied Toko Pakaian interface.
+   Existing markup, login flow, registration flow and CEF hooks stay intact.
+   ============================================================ */
+:root {
+  color-scheme: dark !important;
+  --fdrp-black: #000000;
+  --fdrp-panel: #111111;
+  --fdrp-raised: #181818;
+  --fdrp-raised-2: #1f1f1f;
+  --fdrp-white: #ffffff;
+  --fdrp-red: #c9273c;
+  --fdrp-red-strong: #dc293f;
+  --fdrp-red-soft: rgba(201,39,60,.13);
+  --fdrp-line: rgba(255,255,255,.12);
+  --fdrp-dim: rgba(255,255,255,.66);
+  --fdrp-muted: rgba(255,255,255,.43);
+}
+
+html, body {
+  color: var(--fdrp-white) !important;
+  font-family: Manrope, Inter, Poppins, system-ui, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+  text-rendering: geometricPrecision !important;
+}
+body { background: transparent !important; }
+.ambient .orb {
+  background: #ed1c2e !important;
+  opacity: .11 !important;
+  filter: blur(92px) !important;
+}
+.ambient .orb.b { background: #8f0d1b !important; }
+
+/* Main frame: matching the clean, dark, red-accented wardrobe panels. */
+.layout {
+  width: min(1160px, calc(100vw - 64px)) !important;
+  max-width: 1160px !important;
+  max-height: calc(100vh - 36px) !important;
+  grid-template-columns: minmax(280px,.82fr) minmax(0,1.65fr) !important;
+  align-items: stretch !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.17) !important;
+  border-radius: 16px !important;
+  color: #fff !important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.065),transparent 38%),
+    radial-gradient(ellipse at 100% 4%,rgba(237,28,46,.10),transparent 35%),
+    linear-gradient(145deg,#29292d 0%,#1b1b1f 46%,#0d0d0f 100%) !important;
+  box-shadow:
+    0 3px 0 #050506,
+    0 8px 0 rgba(255,255,255,.045),
+    0 26px 58px rgba(0,0,0,.58),
+    inset 0 1px 0 rgba(255,255,255,.19),
+    inset 0 -1px 0 rgba(0,0,0,.58) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: wardrobeAuthIn .48s cubic-bezier(.22,1,.36,1) both !important;
+}
+.layout::before {
+  left: 5% !important;
+  right: 5% !important;
+  height: 2px !important;
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.42),rgba(237,28,46,.68),transparent) !important;
+  box-shadow: 0 0 15px rgba(237,28,46,.18) !important;
+}
+.layout::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 5 !important;
+  inset: 1px !important;
+  border: 1px solid rgba(255,255,255,.035) !important;
+  border-radius: 15px !important;
+  pointer-events: none !important;
+  background: linear-gradient(120deg,rgba(255,255,255,.035),transparent 28%,transparent 72%,rgba(237,28,46,.025)) !important;
+}
+@keyframes wardrobeAuthIn {
+  from { opacity: 0; transform: translateY(12px) scale(.988); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Brand panel. */
+.identity {
+  position: relative !important;
+  min-width: 0 !important;
+  padding: clamp(24px,3vw,42px) !important;
+  border: 0 !important;
+  border-right: 1px solid rgba(255,255,255,.13) !important;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(237,28,46,.14),transparent 58%),
+    linear-gradient(155deg,#242428 0%,#17171a 58%,#101012 100%) !important;
+  text-align: center !important;
+}
+.identity::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 22px !important;
+  right: 22px !important;
+  height: 2px !important;
+  background: linear-gradient(90deg,transparent,#ed1c2e,transparent) !important;
+}
+.logo {
+  width: clamp(92px,10vw,128px) !important;
+  height: clamp(92px,10vw,128px) !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 0 16px rgba(237,28,46,.30)) !important;
+  -webkit-filter: drop-shadow(0 0 16px rgba(237,28,46,.30)) !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  animation: wardrobeLogoFloat 5s ease-in-out infinite !important;
+}
+@keyframes wardrobeLogoFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.brand {
+  color: #fff !important;
+  font-size: clamp(16px,1.9vw,22px) !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+  text-shadow: 0 1px 8px rgba(237,28,46,.17) !important;
+}
+.brand span {
+  color: #ff6675 !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: .28em !important;
+}
+.tagline {
+  max-width: 290px !important;
+  color: rgba(255,255,255,.62) !important;
+  font-size: 11px !important;
+  line-height: 1.8 !important;
+}
+.server-chip {
+  border: 1px solid rgba(237,28,46,.34) !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  background: linear-gradient(180deg,rgba(237,28,46,.16),rgba(85,10,20,.16)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10),0 3px 0 rgba(0,0,0,.2) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+}
+.server-chip i {
+  background: #ed1c2e !important;
+  box-shadow: 0 0 9px rgba(237,28,46,.75) !important;
+}
+
+/* Authentication panel and its graphite title bar. */
+.formside {
+  --auth-pad: clamp(22px,3vw,38px);
+  min-width: 0 !important;
+  padding: 0 var(--auth-pad) var(--auth-pad) !important;
+  background:
+    radial-gradient(ellipse at 95% 0%,rgba(237,28,46,.075),transparent 38%),
+    linear-gradient(150deg,#1d1d20 0%,#111113 68%,#0b0b0d 100%) !important;
+}
+.head {
+  position: relative !important;
+  min-height: 66px !important;
+  flex: 0 0 66px !important;
+  margin: 0 calc(-1 * var(--auth-pad)) 23px !important;
+  padding: 0 var(--auth-pad) !important;
+  border-bottom: 1px solid rgba(255,255,255,.14) !important;
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.09),transparent 42%),
+    linear-gradient(180deg,#353539 0%,#202024 48%,#101012 100%) !important;
+  box-shadow: 0 4px 11px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.19) !important;
+}
+.kicker {
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: .11em !important;
+}
+.kicker::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 0 11px 1px 0 !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg,#ff7581,#ed1c2e) !important;
+  box-shadow: 0 0 0 3px rgba(237,28,46,.14),0 0 12px rgba(237,28,46,.38) !important;
+}
+.secure {
+  padding: 7px 10px !important;
+  border: 1px solid rgba(255,86,103,.32) !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  background: linear-gradient(180deg,rgba(237,28,46,.18),rgba(237,28,46,.07)) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: .05em !important;
+}
+h1 {
+  color: #fff !important;
+  font-size: clamp(27px,3vw,36px) !important;
+  line-height: 1.1 !important;
+  font-weight: 800 !important;
+  letter-spacing: -.055em !important;
+  text-shadow: 0 1px 8px rgba(237,28,46,.14) !important;
+}
+.sub { color: rgba(255,255,255,.62) !important; font-size: 12px !important; line-height: 1.7 !important; }
+
+/* Account status cards. */
+.feature-strip { gap: 10px !important; }
+.feature-card {
+  min-width: 0 !important;
+  padding: 13px 14px !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.07),transparent 48%),
+    linear-gradient(155deg,#303034 0%,#222226 55%,#171719 100%) !important;
+  box-shadow: 0 3px 0 #09090a,0 7px 12px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+.feature-label { color: rgba(255,255,255,.58) !important; font-size: 8px !important; letter-spacing: .13em !important; }
+.feature-value { color: #fff !important; font-size: 12px !important; font-weight: 800 !important; }
+.feature-muted { color: rgba(255,255,255,.48) !important; font-size: 9px !important; }
+.status-dot { background: #ed1c2e !important; box-shadow: 0 0 9px rgba(237,28,46,.58) !important; }
+.status-dot.banned,.status-dot.suspended,.status-dot.pending,.status-dot.maintenance { background: #ed1c2e !important; }
+
+/* UCP verification card. */
+.ucp-trigger {
+  min-height: 58px !important;
+  padding: 12px 14px !important;
+  gap: 11px !important;
+  border: 1px solid rgba(255,255,255,.15) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.07),transparent 44%),
+    linear-gradient(155deg,#303034 0%,#222226 55%,#171719 100%) !important;
+  box-shadow: 0 3px 0 #09090a,0 7px 12px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+.ucp-trigger:hover {
+  border-color: rgba(255,86,103,.56) !important;
+  background: linear-gradient(115deg,rgba(255,255,255,.08),transparent 44%),linear-gradient(155deg,#3b3033,#21191c) !important;
+  transform: translateY(-2px) !important;
+}
+.ucp-trigger-icon {
+  border: 1px solid rgba(255,255,255,.20) !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  background: linear-gradient(145deg,#ff596b,#a90e1d) !important;
+}
+.ucp-trigger-copy strong { color: #fff !important; font-size: 10px !important; }
+.ucp-trigger-copy small { color: rgba(255,255,255,.58) !important; font-size: 9px !important; }
+.ucp-trigger-action { color: #ff7481 !important; }
+.ucp-trigger-action b { color: #fff !important; background: rgba(237,28,46,.25) !important; }
+.ucp-panel {
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  background: linear-gradient(145deg,#252529,#111113 78%) !important;
+  box-shadow: 0 3px 0 #080809,0 8px 15px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.10) !important;
+}
+.bot-title { color: #fff !important; }
+.bot-tag { border-color: rgba(255,86,103,.32) !important; color: #ff7582 !important; background: rgba(237,28,46,.09) !important; }
+.bot-desc,.bot-status { color: rgba(255,255,255,.58) !important; }
+.bot-row input {
+  border: 1px solid rgba(255,255,255,.14) !important;
+  color: #fff !important;
+  background: #080809 !important;
+}
+.bot-row input:focus { border-color: #ed1c2e !important; box-shadow: 0 0 0 3px rgba(237,28,46,.13) !important; }
+.verify {
+  border: 1px solid rgba(255,255,255,.25) !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  background: linear-gradient(155deg,#ff596b,#ed1c2e 55%,#a90e1d) !important;
+  box-shadow: 0 3px 0 #790a17,0 6px 10px rgba(237,28,46,.20),inset 0 1px 0 rgba(255,255,255,.34) !important;
+}
+.verify:hover { background: linear-gradient(155deg,#ff7180,#f3293d 55%,#bc1023) !important; }
+
+/* Text fields, labels and actions. */
+.labelrow label,label { color: rgba(255,255,255,.82) !important; }
+.hint { color: rgba(255,255,255,.40) !important; }
+.control {
+  height: 48px !important;
+  border: 1px solid rgba(255,255,255,.15) !important;
+  border-radius: 9px !important;
+  color: #fff !important;
+  background: linear-gradient(180deg,#080809 0%,#171719 100%) !important;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.42),0 2px 0 rgba(255,255,255,.035) !important;
+}
+.control:focus-within {
+  border-color: #ed1c2e !important;
+  background: linear-gradient(180deg,#141416,#202024) !important;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.30),0 0 0 3px rgba(237,28,46,.16),0 4px 12px rgba(0,0,0,.22) !important;
+}
+.control svg { stroke: #ff6473 !important; }
+.control input { color: #fff !important; font-size: 12px !important; }
+.control input::placeholder { color: #77777f !important; }
+.reveal {
+  border: 1px solid rgba(255,86,103,.27) !important;
+  border-radius: 7px !important;
+  color: #fff !important;
+  background: rgba(237,28,46,.15) !important;
+}
+.reveal:hover { background: rgba(237,28,46,.28) !important; }
+.remember { color: rgba(255,255,255,.68) !important; }
+.remember input { accent-color: #ed1c2e !important; }
+.help { color: #ff7481 !important; }
+.login {
+  height: 48px !important;
+  border: 1px solid rgba(255,255,255,.30) !important;
+  border-radius: 9px !important;
+  color: #fff !important;
+  background: linear-gradient(155deg,#ff596b 0%,#ed1c2e 52%,#a90e1d 100%) !important;
+  box-shadow: 0 4px 0 #790a17,0 8px 14px rgba(237,28,46,.24),inset 0 1px 0 rgba(255,255,255,.42) !important;
+  letter-spacing: .12em !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.18) !important;
+}
+.login:hover:not(:disabled) {
+  background: linear-gradient(155deg,#ff7180 0%,#f3293d 55%,#bc1023 100%) !important;
+  box-shadow: 0 6px 0 #790a17,0 13px 19px rgba(237,28,46,.30),inset 0 1px 0 rgba(255,255,255,.5) !important;
+  transform: translateY(-2px) !important;
+}
+.login:active:not(:disabled) { transform: translateY(1px) scale(.985) !important; }
+.login:disabled { opacity: .48 !important; filter: grayscale(.35) !important; }
+.helpbtn {
+  border: 1px solid rgba(255,255,255,.15) !important;
+  border-radius: 9px !important;
+  color: rgba(255,255,255,.78) !important;
+  background: linear-gradient(180deg,#39393e 0%,#202024 100%) !important;
+  box-shadow: 0 4px 0 #09090a,0 7px 12px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.15) !important;
+}
+.helpbtn:hover { border-color: rgba(255,86,103,.58) !important; color: #fff !important; background: linear-gradient(155deg,#4a3034,#2a1b1e) !important; transform: translateY(-2px) !important; }
+.message,.security-note { color: rgba(255,255,255,.55) !important; }
+.register-open {
+  min-height: 44px !important;
+  border: 1px solid rgba(255,86,103,.40) !important;
+  border-radius: 9px !important;
+  color: #fff !important;
+  background: linear-gradient(180deg,#353539 0%,#1b1b1f 100%) !important;
+  box-shadow: 0 3px 0 #09090a,0 6px 10px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.13) !important;
+  font-size: 9px !important;
+  letter-spacing: .12em !important;
+}
+.register-open:hover:not(:disabled) {
+  border-color: #ed1c2e !important;
+  color: #fff !important;
+  background: linear-gradient(155deg,#57232b,#211316) !important;
+  transform: translateY(-2px) !important;
+}
+.register-open:disabled { opacity: .46 !important; }
+.bottom { color: rgba(255,255,255,.39) !important; }
+.bottom b { color: #ff6473 !important; }
+
+/* Toast notification: same black card, red marker and bottom-center placement. */
+.fdrp-toast {
+  position: fixed !important;
+  z-index: 3000 !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: max(18px,env(safe-area-inset-bottom,0px)) !important;
+  left: 50% !important;
+  width: max-content !important;
+  max-width: min(92vw,420px) !important;
+  padding: 12px 16px 12px 18px !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-left: 3px solid #ed1c2e !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  background: linear-gradient(145deg,#29292d 0%,#19191d 58%,#0d0d0f 100%) !important;
+  box-shadow: 0 4px 0 #070708,0 14px 28px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.14) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate(-50%,14px) !important;
+  transition: opacity .22s ease,transform .22s ease,visibility .22s ease !important;
+}
+.fdrp-toast.show { opacity: 1 !important; visibility: visible !important; transform: translate(-50%,0) !important; }
+
+/* Registration, character and spawn dialogs use the same wardrobe panel finish. */
+.char-overlay,.spawn-overlay,.reg-overlay {
+  background: rgba(0,0,0,.82) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+.char-card,.spawn-card,.reg-card {
+  border: 1px solid rgba(255,255,255,.17) !important;
+  border-radius: 16px !important;
+  color: #fff !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(237,28,46,.12),transparent 38%),
+    linear-gradient(145deg,#29292d 0%,#1a1a1e 52%,#0d0d0f 100%) !important;
+  box-shadow: 0 4px 0 #070708,0 28px 70px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.15) !important;
+}
+.char-kicker,.reg-kicker { color: #ff6473 !important; }
+.char-head h2,.reg-card h2 { color: #fff !important; font-weight: 800 !important; }
+.char-note,.reg-desc { color: rgba(255,255,255,.62) !important; }
+.char-close,.reg-close {
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  background: linear-gradient(180deg,#39393e,#202024) !important;
+  box-shadow: 0 2px 0 #09090a,inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+.char-close:hover,.reg-close:hover { border-color: #ed1c2e !important; background: #c9273c !important; }
+.char-preview,.preview-skin {
+  border-color: rgba(255,255,255,.14) !important;
+  color: #fff !important;
+  background: linear-gradient(145deg,#303034,#171719) !important;
+}
+.preview-skin,.char-avatar,.spawn-icon,.skin-avatar {
+  border: 1px solid rgba(255,255,255,.20) !important;
+  color: #fff !important;
+  background: linear-gradient(145deg,#ff596b 0%,#c9273c 56%,#750b18 100%) !important;
+  box-shadow: 0 3px 0 #790a17,0 7px 12px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+.preview-copy strong,.char-item strong,.skin-option strong,.spawn-option strong { color: #fff !important; }
+.preview-copy small,.char-item small,.skin-option small,.spawn-option small { color: rgba(255,255,255,.56) !important; }
+.char-list { scrollbar-color: #c9273c #151517 !important; }
+.char-item,.skin-option,.spawn-option {
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  background: linear-gradient(155deg,#303034 0%,#222226 55%,#171719 100%) !important;
+  box-shadow: 0 3px 0 #09090a,0 6px 10px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+.char-item:hover,.char-item.selected,.skin-option:hover,.skin-option.selected,.spawn-option:hover:not(:disabled) {
+  border-color: rgba(255,86,103,.64) !important;
+  background: linear-gradient(155deg,#57232b 0%,#35191e 58%,#211316 100%) !important;
+}
+.char-item .select-tag { color: #ff7582 !important; }
+.char-empty,.skin-empty { border-color: rgba(255,255,255,.18) !important; color: rgba(255,255,255,.58) !important; }
+.char-btn,.reg-btn,.char-btn:not(:disabled) {
+  border: 1px solid rgba(255,255,255,.32) !important;
+  border-radius: 9px !important;
+  color: #fff !important;
+  background: linear-gradient(155deg,#ff596b 0%,#ed1c2e 52%,#a90e1d 100%) !important;
+  box-shadow: 0 4px 0 #790a17,0 7px 13px rgba(237,28,46,.22),inset 0 1px 0 rgba(255,255,255,.38) !important;
+}
+.char-btn:hover:not(:disabled),.reg-btn:hover:not(:disabled) { filter: brightness(1.10) !important; transform: translateY(-2px) !important; }
+.reg-btn.secondary {
+  border: 1px solid rgba(255,255,255,.15) !important;
+  color: #fff !important;
+  background: linear-gradient(180deg,#39393e,#202024) !important;
+  box-shadow: 0 3px 0 #09090a,inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+.char-btn:disabled,.reg-btn:disabled { opacity: .42 !important; filter: grayscale(.35) !important; }
+.char-status,.reg-status { color: rgba(255,255,255,.58) !important; }
+.reg-progress span { background: rgba(255,255,255,.15) !important; }
+.reg-progress span.active { background: linear-gradient(90deg,#ff596b,#ed1c2e) !important; box-shadow: 0 0 10px rgba(237,28,46,.42) !important; }
+.reg-input {
+  border: 1px solid rgba(255,255,255,.15) !important;
+  border-radius: 9px !important;
+  color: #fff !important;
+  background: #080809 !important;
+}
+.reg-input:focus { border-color: #ed1c2e !important; box-shadow: 0 0 0 3px rgba(237,28,46,.14) !important; }
+.reg-gender {
+  border: 1px solid rgba(255,255,255,.15) !important;
+  border-radius: 9px !important;
+  color: rgba(255,255,255,.78) !important;
+  background: linear-gradient(180deg,#303034,#1b1b1f) !important;
+}
+.reg-gender.selected { border-color: #ed1c2e !important; color: #fff !important; background: linear-gradient(155deg,#57232b,#211316) !important; box-shadow: inset 3px 0 #ed1c2e,0 3px 0 #09090a !important; }
+
+/* Loading and maintenance states. */
+.loading-overlay {
+  background: radial-gradient(circle at center,#291116f5,#070708f8 70%) !important;
+  backdrop-filter: blur(10px) !important;
+}
+.loading-mark {
+  border-color: rgba(237,28,46,.28) !important;
+  border-top-color: #ff6473 !important;
+  box-shadow: 0 0 28px rgba(237,28,46,.20) !important;
+}
+.loading-track { background: rgba(255,255,255,.14) !important; }
+.loading-track i { background: linear-gradient(90deg,#a90e1d,#ed1c2e,#ff7581) !important; }
+.loading-box h2 { color: #fff !important; }
+.loading-box p { color: rgba(255,255,255,.62) !important; }
+.maintenance-banner {
+  border-color: rgba(237,28,46,.42) !important;
+  border-radius: 9px !important;
+  color: #fff !important;
+  background: rgba(201,39,60,.13) !important;
+}
+
+/* Keep the interface crisp and proportionate across viewports. */
+@media (max-width: 900px) {
+  .layout {
+    width: min(100%,680px) !important;
+    max-width: 680px !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    border-radius: 15px !important;
+  }
+  .identity {
+    display: grid !important;
+    grid-template-columns: 64px minmax(0,1fr) !important;
+    grid-template-rows: auto auto !important;
+    gap: 5px 12px !important;
+    padding: 16px 19px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.13) !important;
+    text-align: left !important;
+  }
+  .identity::before { left: 18px !important; right: 18px !important; }
+  .logo { grid-column: 1 !important; grid-row: 1/3 !important; width: 58px !important; height: 58px !important; }
+  .brand { grid-column: 2 !important; grid-row: 1 !important; margin: 0 !important; font-size: 15px !important; }
+  .brand span { font-size: 8px !important; }
+  .tagline { grid-column: 2 !important; grid-row: 2 !important; display: block !important; margin: 0 !important; max-width: none !important; font-size: 9px !important; line-height: 1.5 !important; }
+  .server-chip { grid-column: 1/-1 !important; grid-row: 3 !important; justify-self: start !important; margin: 5px 0 0 !important; }
+  .formside { --auth-pad: clamp(16px,3.5vw,25px); padding-bottom: var(--auth-pad) !important; }
+  .head { min-height: 54px !important; flex-basis: 54px !important; margin-bottom: 18px !important; }
+  h1 { font-size: clamp(25px,5vw,32px) !important; }
+  .char-card,.spawn-card,.reg-card { max-height: 90dvh !important; overflow-y: auto !important; }
+}
+@media (max-width: 480px) {
+  .layout { width: 100% !important; border-radius: 13px !important; }
+  .identity { grid-template-columns: 48px minmax(0,1fr) !important; gap: 4px 9px !important; padding: 13px 12px !important; }
+  .logo { width: 45px !important; height: 45px !important; }
+  .brand { font-size: 12px !important; letter-spacing: .10em !important; }
+  .brand span { font-size: 7px !important; }
+  .tagline { font-size: 8px !important; }
+  .server-chip { padding: 6px 9px !important; font-size: 7px !important; }
+  .formside { --auth-pad: 13px; }
+  .head { min-height: 49px !important; flex-basis: 49px !important; margin-bottom: 14px !important; }
+  .kicker { font-size: 9px !important; letter-spacing: .08em !important; }
+  .kicker::before { margin-right: 7px !important; }
+  .secure { padding: 5px 7px !important; font-size: 7px !important; }
+  .feature-strip { gap: 7px !important; }
+  .feature-card { padding: 9px !important; }
+  .feature-label { font-size: 7px !important; }
+  .feature-value { font-size: 10px !important; }
+  .feature-muted { font-size: 8px !important; }
+  .ucp-trigger { min-height: 52px !important; padding: 9px !important; }
+  .ucp-trigger-icon { width: 29px !important; height: 29px !important; }
+  .ucp-trigger-copy strong { font-size: 9px !important; }
+  .ucp-trigger-copy small { font-size: 8px !important; }
+  .control { height: 44px !important; }
+  .control input { font-size: 14px !important; }
+  .login,.helpbtn { height: 44px !important; }
+  .register-open { min-height: 42px !important; font-size: 8px !important; }
+  .bottom { font-size: 7px !important; }
+  .fdrp-toast { bottom: max(12px,env(safe-area-inset-bottom,0px)) !important; max-width: calc(100vw - 24px) !important; font-size: 10px !important; }
+}
+@media (max-height: 650px) and (min-width: 901px) {
+  .layout { max-height: 96vh !important; }
+  .identity { padding-top: 20px !important; padding-bottom: 20px !important; }
+  .logo { width: 78px !important; height: 78px !important; }
+  .tagline { margin: 9px 0 12px !important; }
+  .formside { --auth-pad: 20px; }
+  .head { min-height: 52px !important; flex-basis: 52px !important; margin-bottom: 14px !important; }
+  .feature-strip { margin-bottom: 8px !important; }
+  .field { margin-bottom: 8px !important; }
+  .control { height: 40px !important; }
+  .login,.helpbtn { height: 40px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+</style>
+
+<style id="fdrp-wardrobe-layout-refine">
+/* FINAL LAYOUT PASS — wardrobe / Job Center visual language */
+.layout {
+  width: min(1080px, calc(100vw - 48px)) !important;
+  max-width: 1080px !important;
+  min-height: 570px !important;
+  max-height: min(92vh, 790px) !important;
+  grid-template-columns: minmax(270px, .78fr) minmax(0, 1.22fr) !important;
+  align-items: stretch !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+}
+
+.identity {
+  position: relative !important;
+  isolation: isolate !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: clamp(28px, 3.5vw, 46px) clamp(22px, 3vw, 38px) !important;
+  border-right: 1px solid rgba(255,255,255,.13) !important;
+  border-bottom: 0 !important;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(237,28,46,.19), transparent 54%),
+    linear-gradient(155deg, #29292d 0%, #19191d 54%, #0c0c0e 100%) !important;
+}
+
+.identity > * { position: relative !important; z-index: 1 !important; }
+.logo {
+  width: clamp(96px, 10vw, 132px) !important;
+  height: clamp(96px, 10vw, 132px) !important;
+  margin-bottom: 8px !important;
+}
+
+.tagline {
+  max-width: 280px !important;
+  margin: 14px 0 22px !important;
+  font-size: 11px !important;
+  line-height: 1.85 !important;
+}
+.server-chip {
+  min-height: 34px !important;
+  padding: 8px 13px !important;
+  border-radius: 9px !important;
+}
+
+.formside {
+  --auth-pad: clamp(25px, 3.3vw, 42px);
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 var(--auth-pad) 24px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(237,28,46,.085), transparent 40%),
+    linear-gradient(150deg, #1d1d20 0%, #111113 68%, #0b0b0d 100%) !important;
+}
+.formside::after {
+  content: "01" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  top: 82px !important;
+  right: 26px !important;
+  color: rgba(255,255,255,.035) !important;
+  font-size: 112px !important;
+  line-height: 1 !important;
+  font-weight: 900 !important;
+  letter-spacing: -.09em !important;
+  pointer-events: none !important;
+}
+.formside > * { position: relative !important; z-index: 1 !important; }
+.head {
+  min-height: 64px !important;
+  flex: 0 0 64px !important;
+  margin: 0 calc(-1 * var(--auth-pad)) 27px !important;
+  padding: 0 var(--auth-pad) !important;
+  border-bottom: 1px solid rgba(255,255,255,.14) !important;
+}
+.kicker { font-size: 11px !important; letter-spacing: .13em !important; }
+.secure { border-radius: 8px !important; }
+h1 {
+  margin: 0 0 9px !important;
+  font-size: clamp(29px, 3.3vw, 39px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.06em !important;
+}
+.sub {
+  max-width: 480px !important;
+  margin: 0 0 22px !important;
+  font-size: 12px !important;
+  line-height: 1.75 !important;
+}
+.maintenance-banner { margin: 0 0 14px !important; }
+
+/* UCP verification is now a secondary inset panel, not a dashboard card. */
+.ucp-area { order: 0 !important; width: 100% !important; margin: 0 0 19px !important; }
+.ucp-trigger {
+  position: relative !important;
+  min-height: 66px !important;
+  padding: 12px 15px !important;
+  gap: 13px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+.ucp-trigger::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 10px auto 10px 0 !important;
+  width: 3px !important;
+  border-radius: 0 4px 4px 0 !important;
+  background: linear-gradient(180deg, #ff7885, #ed1c2e 60%, #9f0c1b) !important;
+  box-shadow: 0 0 12px rgba(237,28,46,.38) !important;
+}
+.ucp-trigger-icon {
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 18px !important;
+}
+.ucp-trigger-copy { gap: 5px !important; }
+.ucp-trigger-copy strong { font-size: 10px !important; letter-spacing: .06em !important; }
+.ucp-trigger-copy small { font-size: 9px !important; line-height: 1.45 !important; }
+.ucp-trigger-action { font-size: 8px !important; }
+.ucp-panel {
+  margin-top: 9px !important;
+  padding: 15px !important;
+  border-radius: 12px !important;
+}
+.bot-desc { font-size: 9px !important; line-height: 1.65 !important; }
+.bot-row { grid-template-columns: minmax(0, 1fr) auto !important; gap: 9px !important; }
+.bot-row input { min-width: 0 !important; height: 43px !important; border-radius: 9px !important; }
+.verify { min-height: 43px !important; padding: 0 15px !important; }
+
+/* Login form becomes a clean vertical stack with consistent spacing. */
+#loginForm { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+#loginForm .field { margin: 0 0 14px !important; }
+#loginForm .labelrow { margin-bottom: 7px !important; }
+#loginForm .labelrow label { font-size: 9px !important; letter-spacing: .12em !important; }
+#loginForm .hint { font-size: 8px !important; }
+#loginForm .control {
+  height: 50px !important;
+  gap: 12px !important;
+  padding: 0 14px !important;
+  border-radius: 10px !important;
+}
+#loginForm .control svg { width: 16px !important; height: 16px !important; }
+#loginForm .control input { font-size: 12px !important; }
+#loginForm .reveal { min-height: 31px !important; padding: 0 10px !important; }
+#loginForm .options { margin: 1px 0 16px !important; }
+#loginForm .actions { grid-template-columns: minmax(0, 1fr) 50px !important; gap: 10px !important; }
+#loginForm .login, #loginForm .helpbtn { height: 50px !important; min-height: 50px !important; border-radius: 10px !important; }
+#loginForm .message { margin: 10px 0 0 !important; min-height: 16px !important; }
+#loginForm .security-note { margin: 4px 0 0 !important; line-height: 1.5 !important; }
+.register-open {
+  width: 100% !important;
+  min-height: 47px !important;
+  margin-top: 15px !important;
+  border-radius: 10px !important;
+}
+.bottom {
+  margin-top: auto !important;
+  padding-top: 15px !important;
+  border-top: 1px solid rgba(255,255,255,.10) !important;
+}
+
+/* Tablet and phone: stack the identity panel over the login panel and allow scroll. */
+@media (max-width: 900px) {
+  html, body {
+    height: auto !important;
+    min-height: 100svh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  body {
+    display: block !important;
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)) !important;
+  }
+  .layout {
+    display: grid !important;
+    width: min(100%, 650px) !important;
+    max-width: 650px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    overflow: hidden !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    border-radius: 16px !important;
+  }
+  .identity {
+    display: grid !important;
+    grid-template-columns: 62px minmax(0,1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    align-items: center !important;
+    justify-items: start !important;
+    gap: 4px 13px !important;
+    padding: 17px 20px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.13) !important;
+    text-align: left !important;
+  }
+  .logo { grid-column: 1 !important; grid-row: 1 / 3 !important; width: 58px !important; height: 58px !important; margin: 0 !important; }
+  .brand { grid-column: 2 !important; grid-row: 1 !important; margin: 0 !important; font-size: 15px !important; }
+  .brand span { font-size: 8px !important; }
+  .tagline { grid-column: 2 !important; grid-row: 2 !important; max-width: none !important; margin: 0 !important; font-size: 9px !important; line-height: 1.5 !important; }
+  .server-chip { grid-column: 1 / -1 !important; grid-row: 3 !important; justify-self: start !important; margin: 7px 0 0 !important; }
+  .formside { --auth-pad: clamp(18px, 4vw, 28px); padding-bottom: var(--auth-pad) !important; }
+  .formside::after { top: 72px !important; right: 18px !important; font-size: 88px !important; }
+  .head { min-height: 56px !important; flex-basis: 56px !important; margin-bottom: 21px !important; }
+  h1 { font-size: clamp(27px, 5.5vw, 36px) !important; }
+  .sub { margin-bottom: 18px !important; }
+  .bottom { margin-top: 18px !important; }
+}
+@media (max-width: 480px) {
+  body { padding: max(7px, env(safe-area-inset-top)) 7px max(10px, env(safe-area-inset-bottom)) !important; }
+  .layout { border-radius: 13px !important; }
+  .identity { grid-template-columns: 46px minmax(0,1fr) !important; gap: 3px 10px !important; padding: 13px 13px !important; }
+  .logo { width: 44px !important; height: 44px !important; font-size: 24px !important; border-radius: 12px !important; }
+  .brand { font-size: 12px !important; letter-spacing: .10em !important; }
+  .brand span { font-size: 7px !important; }
+  .tagline { font-size: 8px !important; }
+  .server-chip { min-height: 29px !important; margin-top: 6px !important; padding: 6px 9px !important; font-size: 7px !important; }
+  .formside { --auth-pad: 14px; }
+  .head { min-height: 49px !important; flex-basis: 49px !important; margin-bottom: 17px !important; }
+  .kicker { font-size: 8px !important; letter-spacing: .08em !important; }
+  .kicker::before { width: 6px !important; height: 6px !important; margin-right: 7px !important; }
+  .secure { padding: 5px 7px !important; font-size: 7px !important; }
+  h1 { font-size: 27px !important; }
+  .sub { font-size: 10px !important; line-height: 1.6 !important; margin-bottom: 15px !important; }
+  .ucp-area { margin-bottom: 15px !important; }
+  .ucp-trigger { min-height: 58px !important; padding: 9px 10px !important; gap: 9px !important; }
+  .ucp-trigger-icon { width: 34px !important; height: 34px !important; flex-basis: 34px !important; }
+  .ucp-trigger-copy strong { font-size: 9px !important; }
+  .ucp-trigger-copy small { font-size: 8px !important; }
+  .ucp-trigger-action { font-size: 7px !important; }
+  .ucp-panel { padding: 11px !important; }
+  .bot-row { grid-template-columns: minmax(0,1fr) !important; }
+  .bot-row input, .verify { width: 100% !important; height: 42px !important; }
+  #loginForm .field { margin-bottom: 12px !important; }
+  #loginForm .control { height: 46px !important; padding: 0 11px !important; }
+  #loginForm .control input { font-size: 14px !important; }
+  #loginForm .actions { grid-template-columns: minmax(0,1fr) 46px !important; gap: 8px !important; }
+  #loginForm .login, #loginForm .helpbtn { height: 46px !important; min-height: 46px !important; }
+  .register-open { min-height: 44px !important; font-size: 8px !important; }
+  .bottom { font-size: 7px !important; gap: 8px !important; }
+}
+@media (max-height: 650px) and (min-width: 901px) {
+  .layout { min-height: 0 !important; max-height: 96vh !important; }
+  .identity { padding-top: 20px !important; padding-bottom: 20px !important; }
+  .logo { width: 82px !important; height: 82px !important; }
+  .tagline { margin: 9px 0 14px !important; }
+  .formside { --auth-pad: 21px; padding-bottom: 18px !important; }
+  .head { min-height: 52px !important; flex-basis: 52px !important; margin-bottom: 14px !important; }
+  h1 { font-size: 29px !important; }
+  .sub { margin-bottom: 13px !important; }
+  .ucp-area { margin-bottom: 12px !important; }
+  .ucp-trigger { min-height: 54px !important; }
+  #loginForm .field { margin-bottom: 9px !important; }
+  #loginForm .control, #loginForm .login, #loginForm .helpbtn { height: 42px !important; min-height: 42px !important; }
+  .register-open { min-height: 40px !important; margin-top: 10px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .formside::after { transition: none !important; }
+}
+</style>
+
+<style id="esrp-logo-hd-audit">
+/* Logo HD sizing — overrides earlier responsive size declarations. */
+.logo {
+  display: block !important;
+  width: clamp(132px, 11vw, 164px) !important;
+  height: clamp(132px, 11vw, 164px) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  image-rendering: auto !important;
+  backface-visibility: hidden !important;
+}
+
+@media (max-width: 900px) {
+  .identity {
+    grid-template-columns: 96px minmax(0, 1fr) !important;
+    gap: 7px 14px !important;
+  }
+  .logo {
+    width: 88px !important;
+    height: 88px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .identity {
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    gap: 5px 11px !important;
+    padding: 14px 13px !important;
+  }
+  .logo {
+    width: 70px !important;
+    height: 70px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .identity {
+    grid-template-columns: 68px minmax(0, 1fr) !important;
+    gap: 5px 9px !important;
+  }
+  .logo {
+    width: 62px !important;
+    height: 62px !important;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 901px) {
+  .logo {
+    width: 112px !important;
+    height: 112px !important;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 900px) {
+  .identity {
+    grid-template-columns: 76px minmax(0, 1fr) auto !important;
+  }
+  .logo {
+    width: 68px !important;
+    height: 68px !important;
+  }
+}
+</style>
+<style id="esrp-logo-color-preserve">
+/* Preserve the logo file's original colors; no grayscale or color blending. */
+.logo {
+  filter: drop-shadow(0 0 16px rgba(237,28,46,.30)) !important;
+  -webkit-filter: drop-shadow(0 0 16px rgba(237,28,46,.30)) !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  color-scheme: normal;
+}
+</style>
 </head><body>
 <div class="ambient"><div class="orb a"></div><div class="orb b"></div></div>
 <main class="layout">
-<section class="identity"><img class="logo" src="assets/logo.png" alt="Fountain Daily Roleplay"><div class="brand">FOUNTAIN DAILY<span>ROLEPLAY </span></div><p class="tagline">Your character. Your journey. Your story.<br>Mulai petualangan roleplay kamu sekarang.</p><div class="server-chip"><i></i> FDRP PORTAL</div></section>
+<section class="identity"><img class="logo" src="assets/logo.png" alt="Logo Eternal State Roleplay" loading="eager" decoding="async" fetchpriority="high" onerror="this.hidden=true"><div class="brand">ETERNAL STATE<span>ROLEPLAY </span></div><p class="tagline">Your character. Your journey. Your story.<br>Mulai petualangan roleplay kamu sekarang.</p><div class="server-chip"><i></i> ESRP PORTAL</div></section>
 <section class="formside">
-<div class="head"><span class="kicker">PLAYER AUTHENTICATION</span><span class="secure">◈ SECURE LOGIN</span></div><h1>Welcome Back.</h1><p class="sub">Masuk dengan akun karakter Fountain Daily Roleplay kamu.</p>
+<div class="head"><span class="kicker">PLAYER AUTHENTICATION</span><span class="secure">◈ SECURE LOGIN</span></div><h1>Welcome Back.</h1><p class="sub">Masuk dengan akun karakter Eternal State Roleplay kamu.</p>
 <div class="maintenance-banner" id="maintenanceBanner" role="status">SERVER SEDANG MAINTENANCE. Login sementara dinonaktifkan.</div>
-<div class="feature-strip">
- <div class="feature-card"><span class="feature-label">ACCOUNT STATUS</span><span class="feature-value" id="accountStatus"><i class="status-dot"></i>CONNECTING</span><span class="feature-muted" id="accountStatusNote">Menunggu status autentikasi server</span></div>
- <div class="feature-card"><span class="feature-label">CHARACTER SLOTS</span><span class="feature-value" id="slotStatus">0/3</span><span class="feature-muted">Slot karakter tersedia</span></div>
-</div>
 <section class="ucp-area" aria-label="Verifikasi UCP">
 <button class="ucp-trigger" id="ucpToggle" type="button" aria-expanded="false" aria-controls="ucpPanel">
   <span class="ucp-trigger-icon" aria-hidden="true">⌘</span>
@@ -587,7 +1502,7 @@ button, a, input, select, textarea { touch-action: manipulation; }
 <button class="register-open" id="registerOpen" type="button">PLAYER BARU? BUAT AKUN & KARAKTER&nbsp; ↗</button>
 
 
-<div class="bottom"><span><b>FDRP</b> · FOUNTAIN DAILY RP</span><span>SA-MP · UCP</span></div>
+<div class="bottom"><span><b>ESRP</b> · ETERNAL STATE RP</span><span>SA-MP · UCP</span></div>
 </section></main>
 
 
@@ -596,7 +1511,7 @@ button, a, input, select, textarea { touch-action: manipulation; }
 
 <div class="char-overlay" id="charOverlay" role="dialog" aria-modal="true">
  <section class="char-card">
-  <div class="char-head"><div><span class="char-kicker">FDRP CHARACTER HUB</span><h2>Pilih Karakter</h2></div><button id="charClose" class="char-close" type="button">×</button></div>
+  <div class="char-head"><div><span class="char-kicker">ESRP CHARACTER HUB</span><h2>Pilih Karakter</h2></div><button id="charClose" class="char-close" type="button">×</button></div>
   <p class="char-note">Pilih karakter untuk masuk ke kota. Maksimal 3 karakter dalam satu akun.</p>
    <div class="char-preview" id="characterPreview"><div class="preview-skin" id="previewSkin">♙</div><div class="preview-copy"><strong id="previewName">Belum ada karakter dipilih</strong><small id="previewDetail">Preview skin karakter akan tampil di sini</small></div></div>
   <div class="char-list" id="charList"><div class="char-empty">Memuat karakter akun…</div></div>
@@ -620,7 +1535,7 @@ button, a, input, select, textarea { touch-action: manipulation; }
 
 <div class="reg-overlay" id="regOverlay" role="dialog" aria-modal="true" aria-labelledby="regTitle">
   <section class="reg-card">
-    <div class="reg-top"><span class="reg-kicker">FOUNTAIN DAILY ROLEPLAY · NEW PLAYER</span><button class="reg-close" id="regClose" type="button" aria-label="Tutup">×</button></div>
+    <div class="reg-top"><span class="reg-kicker">ETERNAL STATE ROLEPLAY · NEW PLAYER</span><button class="reg-close" id="regClose" type="button" aria-label="Tutup">×</button></div>
     <div class="reg-progress" aria-hidden="true"><span id="regBar1" class="active"></span><span id="regBar2"></span><span id="regBar3"></span></div>
     <section class="reg-step" id="regStep1">
       <h2 id="regTitle">Buat Password</h2><p class="reg-desc">Buat kata sandi akun. Setelah tersimpan, kamu akan melanjutkan ke pembuatan karakter.</p>
@@ -643,7 +1558,7 @@ button, a, input, select, textarea { touch-action: manipulation; }
   </section>
 </div>
 
-<div class="loading-overlay" id="loadingOverlay" aria-live="assertive"><div class="loading-box"><div class="loading-mark"><span>✦</span></div><h2 id="loadingTitle">MEMASUKI KOTA</h2><p id="loadingText">Menghubungkan karakter ke server Fountain Daily Roleplay…</p><div class="loading-track"><i></i></div></div></div>
+<div class="loading-overlay" id="loadingOverlay" aria-live="assertive"><div class="loading-box"><div class="loading-mark"><span>✦</span></div><h2 id="loadingTitle">MEMASUKI KOTA</h2><p id="loadingText">Menghubungkan karakter ke server Eternal State Roleplay…</p><div class="loading-track"><i></i></div></div></div>
 <script>
 
 const pass=document.getElementById('password');
@@ -760,7 +1675,7 @@ const charCreate=document.getElementById('charCreate'),charCount=document.getEle
 let accountCharacters=[],activeCharacter=null;
 function drawCharacters(list){
  accountCharacters=Array.isArray(list)?list.slice(0,3):[];
- charCount.textContent=accountCharacters.length+'/3';document.getElementById('slotStatus').textContent=accountCharacters.length+'/3';
+ charCount.textContent=accountCharacters.length+'/3';const slotStatus=document.getElementById('slotStatus');if(slotStatus)slotStatus.textContent=accountCharacters.length+'/3';
  charCreate.disabled=accountCharacters.length>=3;
  charList.innerHTML='';
  if(!accountCharacters.length){charList.innerHTML='<div class="char-empty">Belum ada karakter. Buat karakter pertamamu.</div>';return;}
@@ -789,199 +1704,3 @@ document.querySelectorAll('.spawn-option').forEach(btn=>btn.addEventListener('cl
  if(isLastLocation&&(!lastLocationData||lastLocationData.spawnId===undefined)){showFdrpToast('Lokasi logout terakhir belum tersedia.');return;}
  const spawnId=isLastLocation?Number(lastLocationData.spawnId):Number(btn.dataset.spawn);
  const spawnName=isLastLocation?'Lokasi Terakhir':btn.querySelector('strong').textContent;
- selectedSpawnId=spawnId;
- document.getElementById('spawnStatus').textContent='Memilih '+spawnName+'…';
- document.getElementById('spawnStatus').textContent='Pemilihan spawn dikelola oleh dialog native server.';
-}));
-if(bridge()){
- cef.on('fdrp_character_list',list=>{hideLoading();drawCharacters(list);openCharacterHub(list);});
- cef.on('fdrp_character_selected',result=>{
-  if(result==='ok'){charOverlay.classList.remove('show');spawnOverlay.classList.add('show');}
-  else charStatus.textContent='Karakter gagal dipilih. Coba kembali.';
- });
- cef.on('fdrp_spawn_result',result=>{
-  if(result==='ok'){spawnOverlay.classList.remove('show');showLoading('SPAWN BERHASIL','Memuat dunia dan menempatkan karakter di lokasi pilihan…');message.textContent='Spawn dipilih. Memasuki kota…';message.style.color='#75d6ff';}
-  else document.getElementById('spawnStatus').textContent='Spawn gagal dipilih. Silakan coba lagi.';
- });
-}
-
-document.getElementById('toggle').addEventListener('click',function(){
-  const reveal=pass.type==='password'; pass.type=reveal?'text':'password'; this.textContent=reveal?'HIDE':'SHOW';
-});
-
-// Lock buttons when server confirms this UCP username/account already exists.
-const toastBox=document.getElementById('fdrpToast');
-let toastTimer=null,ucpAlreadyRegistered=false,accountAlreadyRegistered=false;
-function showFdrpToast(text){
- toastBox.textContent=text;toastBox.classList.add('show');
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastBox.classList.remove('show'),3200);
-}
-const registerButton=document.getElementById('registerOpen');
-function setRegisteredState(data){
- if(typeof data==='string')data={ucpRegistered:data==='registered'};
- data=data||{};
- ucpAlreadyRegistered=!!(data.ucpRegistered??data.registered??data.exists);
- accountAlreadyRegistered=!!(data.accountRegistered??data.ucpRegistered??data.registered??data.exists);
- // Registered account cannot use bot verification again; direct them to normal login.
- ucpToggle.classList.toggle('is-locked',ucpAlreadyRegistered);
- ucpToggle.setAttribute('aria-disabled',String(ucpAlreadyRegistered));
- // A UCP name already registered cannot start new account creation.
- registerButton.classList.toggle('is-locked',accountAlreadyRegistered);
- registerButton.setAttribute('aria-disabled',String(accountAlreadyRegistered));
-}
-ucpToggle.addEventListener('click',e=>{
- if(ucpAlreadyRegistered){
-  e.preventDefault();e.stopImmediatePropagation();
-  showFdrpToast('KODE BOT UCP sudah terdaftar. Silakan login menggunakan password akun UCP.');
- }
-},true);
-registerButton.addEventListener('click',e=>{
- if(accountAlreadyRegistered){
-  e.preventDefault();e.stopImmediatePropagation();
-  showFdrpToast('Akun ini sudah terdaftar. Silakan login menggunakan password akun.');
- }
-},true);
-if(bridge()){
- cef.on('fdrp_ucp_status',setRegisteredState);
- cef.on('fdrp_account_status',setRegisteredState);
- // Registration state is authoritative in Pawn and arrives via fdrp_auth_mode.
-}
-
-ucpToggle.addEventListener('click',()=>{
-  const opening=ucpPanel.hidden; ucpPanel.hidden=!opening;
-  ucpToggle.setAttribute('aria-expanded',String(opening));
-  ucpTriggerLabel.innerHTML=opening?'TUTUP <b>−</b>':'BUKA <b>＋</b>';
-  if(opening) setTimeout(()=>document.getElementById('ucpCode').focus(),80);
-});
-const help=()=>{message.textContent='Hubungi administrator server untuk bantuan akun.';};
-document.getElementById('help').addEventListener('click',e=>{e.preventDefault();help();});
-document.getElementById('helpIcon').addEventListener('click',e=>{e.preventDefault();help();});
-try { const saved=localStorage.getItem('fdrp_account'); if(saved){document.getElementById('remember').checked=true;} } catch(e) {}
-
-if(bridge()){
-  cef.on('fdrp_account_identity',identity=>{
-    const value=typeof identity==='string'?identity:(identity&&identity.ucp)||'';
-    if(value){
-      user.value=value;
-      user.placeholder=value;
-    }
-  });
-  cef.on('fdrp_auth_mode',mode=>{
-    if(mode==='verify'){
-      setAccountState({status:'pending',note:'Akun terhubung; password belum dibuat'});
-      message.textContent='Masukkan kode BOT UCP untuk melanjutkan pendaftaran.';
-      ucpPanel.hidden=false; ucpToggle.setAttribute('aria-expanded','true');
-      ucpTriggerLabel.innerHTML='TUTUP <b>−</b>';
-    } else if(mode==='login'){
-      setAccountState({status:'active',note:'Password akun terdeteksi server'});
-      // The server has loaded a password for this UCP. Do not offer the
-      // registration flow again on the next connection.
-      accountAlreadyRegistered=true;
-      registerButton.classList.add('is-locked');
-      registerButton.setAttribute('aria-disabled','true');
-      message.textContent='Akun sudah terdaftar. Silakan login dengan password kamu.';
-    } else if(mode==='register'){
-      accountAlreadyRegistered=false;
-      registerButton.classList.remove('is-locked');
-      registerButton.setAttribute('aria-disabled','false');
-      message.textContent='Buat kata sandi akun untuk melanjutkan.';regOpen();
-    }
-  });
-  cef.on('fdrp_login_result',result=>{
-    if(result==='ok'){showLoading('LOGIN BERHASIL','Membuka pemilihan karakter native server…');message.textContent='Login berhasil. Silakan pilih karakter pada dialog server.';message.style.color='#75d6ff';}
-    else if(result==='bad_password'){message.textContent='Kata sandi salah. Periksa kembali.';message.style.color='#ff9b9b';pass.value='';pass.focus();}
-    else if(result==='banned'||result==='suspended'){setAccountState({status:result});message.textContent=result==='banned'?'Akun kamu telah di-banned. Hubungi administrator.':'Akun kamu sedang suspended. Hubungi administrator.';message.style.color='#ff9b9b';}
-    else if(result==='locked'){message.textContent='Terlalu banyak percobaan. Koneksi akan ditutup.';message.style.color='#ff9b9b';}
-    else if(result==='not_ready'){message.textContent='Data akun belum siap. Tunggu sebentar lalu coba kembali.';message.style.color='#ffbd78';}
-    else {message.textContent='Data login tidak valid.';message.style.color='#ff9b9b';}
-  });
-  cef.on('fdrp_verify_result',result=>{
-    if(result==='verified'){botStatus.textContent='Kode valid. Lanjutkan membuat kata sandi pada dialog game.';botStatus.style.color='#75d6ff';}
-    else if(result==='wrong_code'){botStatus.textContent='Kode BOT UCP salah.';botStatus.style.color='#ff9b9b';}
-    else {botStatus.textContent='Masukkan kode angka yang valid.';botStatus.style.color='#ffbd78';}
-  });
-  cef.on('fdrp_account_state',setAccountState);
-  cef.on('fdrp_maintenance',setMaintenance);
-  cef.on('fdrp_last_location',setLastLocation);
-  cef.on('fdrp_login_security',setLoginSecurity);
-  cef.on('fdrp_loading_state',data=>{if(data&&data.visible)showLoading(data.title,data.message);else hideLoading();});
-  // Optional dashboard requests are intentionally omitted because native
-  // login has no Pawn subscriptions for them.
-}
-
-document.getElementById('loginForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(serverMaintenance){message.textContent='Server sedang maintenance.';return;}
-  if(!bridge()){message.textContent='Form autentikasi hanya tersedia saat halaman dibuka di dalam game melalui CEF.';return;}
-  const secret=pass.value;
-  if(!secret){message.textContent='Isi kata sandi akun.';return;}
-  if(/\s/.test(secret)){message.textContent='Kata sandi tidak boleh mengandung spasi.';return;}
-  if(document.getElementById('remember').checked){try{localStorage.setItem('fdrp_account','linked');}catch(e){}}else{try{localStorage.removeItem('fdrp_account');}catch(e){}}
-  message.textContent='Mengirim permintaan login ke server…';message.style.color='#75d6ff';
-  cef.emit('fdrp_login',secret);
-});
-
-document.getElementById('verifyCode').addEventListener('click',()=>{
-  const code=document.getElementById('ucpCode').value.trim();
-  if(!code){botStatus.textContent='Masukkan kode BOT UCP terlebih dahulu.';botStatus.style.color='#ffc078';return;}
-  if(!bridge()){botStatus.textContent='Verifikasi hanya tersedia di dalam game melalui CEF.';return;}
-  botStatus.textContent='Memeriksa kode dengan server…';botStatus.style.color='#75d6ff';
-  cef.emit('fdrp_verify_code',code);
-});
-
-// Extended feature event contract. All authoritative values must be sent by the server.
-// Events: fdrp_account_state, fdrp_maintenance,
-// fdrp_last_location, fdrp_login_security, fdrp_loading_state.
-const maintenanceBanner=document.getElementById('maintenanceBanner');
-const loginSubmit=document.querySelector('#loginForm .login');
-const registerOpenFeature=document.getElementById('registerOpen');
-const loadingOverlay=document.getElementById('loadingOverlay');
-let serverMaintenance=false,lastLocationData=null,selectedSpawnId=0;
-function setAccountState(data){
- data=data||{};const status=String(data.status||'active').toLowerCase();
- const el=document.getElementById('accountStatus');
- const label=status==='banned'?'BANNED':status==='suspended'?'SUSPENDED':status==='pending'?'PENDING':'ACTIVE';
- el.innerHTML='<i class="status-dot '+(status==='banned'?'banned':status==='suspended'?'suspended':status==='pending'?'pending':'')+'"></i>'+label;
- document.getElementById('accountStatusNote').textContent=data.reason||data.note||'Status akun terverifikasi server';
-}
-function setMaintenance(data){
- const enabled=typeof data==='boolean'?data:!!(data&&data.enabled);
- serverMaintenance=enabled;
- maintenanceBanner.classList.toggle('show',enabled);
- if(enabled){maintenanceBanner.textContent=(data&&data.message)||'SERVER SEDANG MAINTENANCE. Login sementara dinonaktifkan.';}
- loginSubmit.disabled=enabled;registerOpenFeature.disabled=enabled;
- loginSubmit.style.opacity=enabled?'.45':'';
- if(enabled){message.textContent='Server sedang maintenance. Silakan coba lagi nanti.';message.style.color='#ffcf83';}
-}
-function setLastLocation(data){
- lastLocationData=data||null;
- const label=data&&(data.label||data.name||data.zone);
- const available=!!data&&data.spawnId!==undefined;
- const lastOption=document.querySelector('.last-spawn-option');
- if(lastOption){lastOption.disabled=!available;document.getElementById('lastLocationSpawnText').textContent=available?(label||'Lokasi logout terakhir'):'Belum ada data lokasi logout';}
-}
-function setLoginSecurity(data){
- data=data||{};
- const attempts=Number(data.attemptsRemaining);
- const lock=!!data.locked||Number(data.lockedUntil)>Date.now();
- const note=document.getElementById('loginSecurityNote');
- if(note)note.textContent=lock?(data.message||'Login dikunci sementara oleh server.'):(Number.isFinite(attempts)?'Sisa percobaan login: '+attempts:'');
- if(lock){loginSubmit.disabled=true;message.textContent=data.message||'Login dikunci sementara. Coba kembali nanti.';message.style.color='#ff9b9b';}
- else if(!serverMaintenance)loginSubmit.disabled=false;
-}
-function showLoading(title,detail){
- document.getElementById('loadingTitle').textContent=title||'MEMASUKI KOTA';
- document.getElementById('loadingText').textContent=detail||'Menyiapkan karakter dan lokasi spawn…';
- loadingOverlay.classList.add('show');
-}
-function hideLoading(){loadingOverlay.classList.remove('show');}
-function updateCharacterPreview(c){
- if(!c)return;
- const name=c.name||c.characterName||'Karakter';
- const skin=c.skin??c.skinId??'—';
- document.getElementById('previewName').textContent=name;
- document.getElementById('previewDetail').textContent='Skin ID '+skin+' · Karakter terpilih';
- document.getElementById('previewSkin').textContent=String(skin);
-}
-
-</script></body></html>
